@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Study — General Principles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0e14;
+  --surface: #111520;
+  --surface2: #181d2a;
+  --surface3: #1e2438;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --teal: #00e5c3;
+  --teal-dim: rgba(0,229,195,0.1);
+  --teal-glow: rgba(0,229,195,0.2);
+  --amber: #ffb547;
+  --amber-dim: rgba(255,181,71,0.1);
+  --rose: #ff5370;
+  --rose-dim: rgba(255,83,112,0.1);
+  --blue: #5c9bff;
+  --blue-dim: rgba(92,155,255,0.1);
+  --green: #4cdf8a;
+  --green-dim: rgba(76,223,138,0.1);
+  --text: #e8eaf2;
+  --text-muted: #7b849a;
+  --text-faint: #4a5168;
+  --r: 10px;
+  --r-lg: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  font-size:15px;
+  min-height:100vh;
+}
+
+/* ── LAYOUT ── */
+.app-shell{display:flex;min-height:100vh}
+.sidebar{
+  width:280px;
+  flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s;
+}
+.main{flex:1;min-width:0;padding:32px 28px;max-width:860px;margin:0 auto;width:100%}
+
+/* ── SIDEBAR ── */
+.sidebar-logo{
+  padding:24px 20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.logo-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal-dim);border:1px solid rgba(0,229,195,0.2);
+  border-radius:24px;padding:6px 14px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;
+  color:var(--teal);letter-spacing:.03em;
+}
+.logo-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.sidebar-search{padding:14px 16px;border-bottom:1px solid var(--border)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+#searchInput{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);padding:8px 10px 8px 34px;
+  color:var(--text);font-size:.85rem;font-family:inherit;
+  transition:border-color .2s;outline:none;
+}
+#searchInput:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow)}
+
+.sidebar-filters{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-size:.75rem;padding:4px 10px;border-radius:20px;
+  border:1px solid var(--border2);background:transparent;
+  color:var(--text-muted);cursor:pointer;font-family:inherit;
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+
+.sidebar-nav{padding:12px 10px;flex:1}
+.nav-section-title{
+  font-size:.68rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-faint);
+  padding:10px 10px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 10px;border-radius:8px;cursor:pointer;
+  font-size:.85rem;color:var(--text-muted);
+  transition:all .15s;margin-bottom:2px;
+  text-decoration:none;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--teal-dim);color:var(--teal);font-weight:500}
+.nav-badge{
+  font-size:.7rem;background:var(--surface3);
+  border-radius:10px;padding:2px 7px;color:var(--text-faint);
+}
+.nav-item.active .nav-badge{background:rgba(0,229,195,0.15);color:var(--teal)}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap{padding:14px 16px;border-top:1px solid var(--border)}
+.progress-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted);margin-bottom:6px}
+.progress-track{height:5px;background:var(--surface3);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s}
+
+/* ── HEADER ── */
+.page-header{margin-bottom:32px}
+.breadcrumb{font-size:.8rem;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.breadcrumb span{color:var(--text-faint)}
+h1.page-title{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  line-height:1.2;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--text) 40%,var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.page-meta{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.page-meta .tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:20px;padding:3px 10px;font-size:.75rem;
+}
+
+/* ── TOOLBAR ── */
+.toolbar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:12px 16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  margin-bottom:24px;
+}
+.toolbar-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text-muted);
+  font-size:.8rem;cursor:pointer;font-family:inherit;
+  transition:all .15s;
+}
+.toolbar-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
+.toolbar-btn.primary{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+.toolbar-spacer{flex:1}
+
+/* ── SECTION CARD ── */
+.section-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);margin-bottom:20px;overflow:hidden;
+  transition:border-color .2s;
+}
+.section-card:hover{border-color:var(--border2)}
+.section-header{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 20px;cursor:pointer;user-select:none;
+}
+.section-num{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;color:var(--text-muted);
+  font-family:'JetBrains Mono',monospace;flex-shrink:0;
+}
+.section-title-wrap{flex:1;min-width:0}
+.section-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text)}
+.section-subtitle{font-size:.78rem;color:var(--text-muted);margin-top:2px}
+.section-chevron{
+  color:var(--text-faint);transition:transform .25s;font-size:.9rem;flex-shrink:0;
+}
+.section-card.open .section-chevron{transform:rotate(180deg)}
+.section-body{display:none;padding:0 20px 20px}
+.section-card.open .section-body{display:block}
+
+/* ── CONTENT ── */
+.content-text{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px;margin-bottom:16px;
+  font-size:.88rem;line-height:1.75;color:var(--text);
+}
+.content-text h4{
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  color:var(--amber);margin:14px 0 6px;
+}
+.content-text h4:first-child{margin-top:0}
+.content-text ul{padding-left:18px;margin:6px 0}
+.content-text li{margin-bottom:4px}
+.content-text strong{color:var(--teal);font-weight:600}
+.content-text em{color:var(--amber);font-style:normal}
+.content-text .highlight{
+  background:var(--teal-dim);border-left:3px solid var(--teal);
+  padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;
+}
+.content-text .note{
+  background:var(--amber-dim);border-left:3px solid var(--amber);
+  padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.83rem;
+}
+
+/* ── Q SECTION SEPARATOR ── */
+.q-divider{
+  display:flex;align-items:center;gap:10px;margin:18px 0 12px;
+}
+.q-divider-line{flex:1;height:1px;background:var(--border)}
+.q-divider-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-faint);white-space:nowrap;
+}
+
+/* ── QUESTION CARD ── */
+.q-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:10px;overflow:hidden;
+  transition:border-color .15s;
+}
+.q-card.hidden-by-filter{display:none}
+.q-card-head{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:14px 16px;
+}
+.q-badge{
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  border-radius:6px;padding:3px 7px;flex-shrink:0;margin-top:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+.q-badge.mcq{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(92,155,255,0.2)}
+.q-badge.tf{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,181,71,0.2)}
+.q-text{font-size:.88rem;color:var(--text);flex:1;line-height:1.55}
+.q-options{padding:0 16px 14px;display:flex;flex-direction:column;gap:6px}
+.q-opt{
+  font-size:.84rem;color:var(--text-muted);
+  padding:7px 12px;border-radius:7px;
+  border:1px solid var(--border);background:transparent;
+  display:flex;align-items:center;gap:8px;
+}
+.q-opt-letter{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;
+  width:20px;height:20px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface3);color:var(--text-faint);flex-shrink:0;
+}
+.q-opt.correct{
+  background:var(--green-dim);border-color:rgba(76,223,138,0.3);color:var(--green);
+}
+.q-opt.correct .q-opt-letter{background:rgba(76,223,138,0.2);color:var(--green)}
+.q-answer-reveal{display:none;padding:0 16px 14px}
+.q-answer-reveal.shown{display:block}
+.q-answer-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--green-dim);border:1px solid rgba(76,223,138,0.25);
+  border-radius:8px;padding:10px 14px;
+  font-size:.84rem;color:var(--green);font-weight:600;
+}
+.q-answer-box svg{flex-shrink:0}
+
+/* ── SECTION CONTROLS ── */
+.section-controls{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-top:1px solid var(--border);
+  background:var(--surface);border-radius:0 0 var(--r-lg) var(--r-lg);
+}
+.section-controls .q-stats{font-size:.78rem;color:var(--text-faint);flex:1}
+.toggle-answers-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.78rem;padding:5px 12px;border-radius:7px;
+  border:1px solid var(--border);background:var(--surface2);
+  color:var(--text-muted);cursor:pointer;font-family:inherit;
+  transition:all .15s;
+}
+.toggle-answers-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+.toggle-answers-btn.showing{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+
+/* ── MOBILE MENU ── */
+.mobile-menu-btn{
+  display:none;position:fixed;bottom:20px;right:20px;z-index:200;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--teal);border:none;cursor:pointer;
+  align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,229,195,0.4);
+}
+.overlay-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:4px}
+
+/* ── SEARCH HIGHLIGHT ── */
+mark{background:rgba(0,229,195,0.2);color:var(--teal);border-radius:2px;padding:0 2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{
+    position:fixed;top:0;left:0;z-index:100;height:100vh;
+    transform:translateX(-100%);width:260px;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-menu-btn{display:flex}
+  .overlay-backdrop.shown{display:block}
+  .main{padding:20px 16px}
+  h1.page-title{font-size:1.5rem}
+  .toolbar{gap:6px}
+  .app-shell{display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay-backdrop" id="backdrop" onclick="closeSidebar()"></div>
+
+<div class="app-shell">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-pill">
+      <span class="dot"></span>
+      Pharma Study
+    </div>
+    <div style="font-size:.75rem;color:var(--text-faint);margin-top:8px">General Principles of Pharmacology</div>
+  </div>
+
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search content & questions…" oninput="onSearch(this.value)">
+    </div>
+  </div>
+
+  <div class="sidebar-filters">
+    <button class="chip active" onclick="setFilter('all',this)">All</button>
+    <button class="chip" onclick="setFilter('MCQ',this)">MCQ only</button>
+    <button class="chip" onclick="setFilter('TF',this)">T/F only</button>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <div class="nav-section-title">Sections</div>
+    <!-- injected by JS -->
+  </nav>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="mainContent">
+  <div class="page-header">
+    <div class="breadcrumb">
+      <span>Pharmacology</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span style="color:var(--text-muted)">General Principles</span>
+    </div>
+    <h1 class="page-title">Pharmacology<br>Study Guide</h1>
+    <div class="page-meta">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        17 pages
+      </div>
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="totalQCount">0 questions</span>
+      </div>
+      <div class="tag" style="color:var(--teal);border-color:rgba(0,229,195,.2)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="answeredCount">0 viewed</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="toolbar-btn primary" onclick="expandAll()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+      Expand All
+    </button>
+    <button class="toolbar-btn" onclick="collapseAll()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 11 12 6 17 11"/><polyline points="7 18 12 13 17 18"/></svg>
+      Collapse All
+    </button>
+    <button class="toolbar-btn" onclick="showAllAnswers()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Show All Answers
+    </button>
+    <button class="toolbar-btn" onclick="hideAllAnswers()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+      Hide All
+    </button>
+    <div class="toolbar-spacer"></div>
+    <button class="toolbar-btn" onclick="resetProgress()" title="Reset saved progress">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.64"/></svg>
+      Reset
+    </button>
+  </div>
+
+  <div id="sectionsContainer">
+    <!-- Injected by JS -->
+  </div>
+</main>
+</div>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<script>
+/* ──────────────────────────────────────────────────
+   DATA
+────────────────────────────────────────────────── */
+const SECTIONS = [
+  {
+    id:'intro',
+    num:'01',
+    title:'Introduction',
+    subtitle:'General Principles of Pharmacology',
+    color:'teal',
+    content: [
+      {
+        heading:'Definition of Pharmacology',
+        text:`<strong>Pharmacology</strong> can be defined as the study of the manner in which the function of living systems is affected by chemical agents.
+
+The term pharmacology is derived from the Greek words:
+<ul><li><strong>Pharmacon</strong> = drug</li><li><strong>Logos</strong> = study of</li></ul>
+
+<strong>Pharmacology may be divided into:</strong>
+<ul>
+<li><em>Pharmacodynamics</em> — deals with the biochemical and physiological effects of drugs and their mechanisms of actions; i.e. <strong>what the drug does to the body</strong></li>
+<li><em>Pharmacokinetics</em> — deals with absorption, distribution, metabolism and excretion of drugs; i.e. <strong>what the body does to the drug</strong></li>
+<li><em>Pharmacotherapeutics</em> — concerned with the use of drugs in the treatment and prevention of diseases</li>
+</ul>`
+      },
+      {
+        heading:'Other Related Terms',
+        text:`<ul>
+<li><strong>Clinical pharmacology</strong> — the study of the effects of drugs in human beings</li>
+<li><strong>Medical pharmacology</strong> — the science of substances used to prevent, diagnose and treat disease</li>
+<li><em>Toxicology</em> — the branch of pharmacology that deals with the adverse effects of drugs. Concerned not only with drugs used in therapy but also with many other chemicals responsible for household, environmental or industrial intoxications</li>
+</ul>`
+      },
+      {
+        heading:'Drugs & Their Sources',
+        text:`A <strong>drug</strong> is a chemical agent that affects physiological functions of the body in specific ways.
+
+The word "drug" is derived from the French word <em>drogue</em> = dry herb.
+
+<strong>Sources of drugs:</strong>
+<ul>
+<li><em>1. Natural sources:</em>
+  <ul><li>From plant origin: dry or fresh herbs and plant extracts</li><li>From animal origin: e.g., insulin</li></ul>
+</li>
+<li><em>2. Chemical sources:</em>
+  <ul><li>Synthetic compounds — e.g., Paracetamol</li><li>Semi-synthetic compounds — obtained from natural source and subjected to structural modification to improve the pharmacological effect or to reduce side effects; e.g., Aspirin</li></ul>
+</li>
+</ul>`
+      },
+      {
+        heading:'Drug Nomenclature',
+        text:`All drugs have more than one name:
+<ul>
+<li><strong>Chemical name</strong> — conveys the chemical structure of the compound</li>
+<li><strong>Generic (non-proprietory) name</strong> — the official name of the drug; there is only one generic name for each drug and it seldom changes</li>
+<li><strong>Trade (proprietory) name</strong> — registered as a trade mark under Federal trademark law; becomes the property of the registering company. There is more than one trade name for any drug</li>
+</ul>
+
+<strong>Examples:</strong>
+<ul>
+<li>Chemical: 2-diethylamino-2,6-acetoxylidide | Generic: <em>Lidocain</em> | Trade: <strong>Xylocaine, Octacaine</strong></li>
+<li>Chemical: Acetylsalicylic acid | Generic: <em>Aspirin</em> | Trade: <strong>Aspro, Aspegic, Mayagesic</strong></li>
+<li>Chemical: N-cetyl-p-aminophenol | Generic: <em>Acetaminophene, Paracetamol</em> | Trade: <strong>Panadol, Adol, Myamol, Rabtamol, Tylenol</strong></li>
+</ul>`
+      }
+    ],
+    questions:[
+      {n:1,type:'MCQ',q:'The branch of pharmacology that deals with absorption, distribution, metabolism and excretion of drugs',opts:['Pharmacodynamics','Pharmacokinetics','Pharmacotherapeutics','Toxicology'],ans:'B'},
+      {n:2,type:'MCQ',q:'The study of the biochemical and physiological effects of drugs and their mechanisms of action',opts:['Pharmacokinetics','Pharmacodynamics','Pharmacotherapeutics','Clinical pharmacology'],ans:'B'},
+      {n:3,type:'MCQ',q:'What does the word "Pharmacology" mean?',opts:['Study of drugs','Study of poisons','Study of body functions','Study of disease treatment'],ans:'A'},
+      {n:4,type:'MCQ',q:'Science concerned with study of effects of drugs in human beings is:',opts:['Toxicology','Applied pharmacology','Clinical pharmacology','None of the above'],ans:'C'},
+      {n:5,type:'MCQ',q:'The science that deals with adverse effects of drugs is:',opts:['Pharmacognosy','Pharmaceutics','Toxicology'],ans:'C'},
+      {n:6,type:'MCQ',q:'What are the sources of drugs?',opts:['Natural only','Chemical only','Natural and chemical sources','Synthetic only'],ans:'C'},
+      {n:7,type:'MCQ',q:'Branch of Pharmacology deals with the adverse effects of drugs is:',opts:['Clinical Pharmacology','Medical Pharmacology','Toxicology','Pharmacotherapeutics','None of the above'],ans:'C'},
+      {n:8,type:'MCQ',q:'Aspegic is:',opts:['Chemical name','Generic name','Trade mark name','Non-proprietary name','(c) and (d)'],ans:'C'},
+      {n:9,type:'TF',q:'Adol is a generic name.',opts:['True','False'],ans:'B'},
+      {n:10,type:'TF',q:'Xylocaine is a generic name.',opts:['True','False'],ans:'B'},
+      {n:11,type:'MCQ',q:'Tylenol is:',opts:['Generic name','Trade name','Official name','(b and c)','None of above'],ans:'B'},
+      {n:12,type:'MCQ',q:'Octacaine is:',opts:['Chemical name','Trade mark name','Generic name','Non-proprietary name','(c) and (d)'],ans:'B'},
+      {n:13,type:'MCQ',q:'For each drug there is:',opts:['More than one name','Only one trade name','Both are correct'],ans:'A'},
+      {n:14,type:'MCQ',q:'All the following are related to sources of drugs, EXCEPT:',opts:['Plant origin','Animal origin','Synthetic compounds','Semi-synthetic compounds','Biological origin'],ans:'E'},
+      {n:15,type:'MCQ',q:'The following names are for Paracetamol/Acetaminophen EXCEPT:',opts:['Panadol','Tylenol','Adol','Aspro'],ans:'D'},
+      {n:16,type:'MCQ',q:'Aspirin is ……… name of Acetylsalicylic acid:',opts:['Chemical','Generic','Trade','Proprietary'],ans:'B'},
+    ]
+  },
+  {
+    id:'pharmacokinetics',
+    num:'02',
+    title:'Pharmacokinetics',
+    subtitle:'Drug Movement in the Body',
+    color:'blue',
+    content:[
+      {
+        heading:'Overview of Pharmacokinetics',
+        text:`The aim of drug therapy is to prevent, cure or control various disease states. Adequate drug doses must reach the tissue so that therapeutic and non-toxic levels are obtained.
+
+Drug effect and its duration of action are controlled by <strong>four pathways</strong>:
+<ol style="padding-left:18px;margin:8px 0">
+<li>Drug absorption from the site of administration into plasma</li>
+<li>Distribution into the interstitial and intracellular fluid</li>
+<li>Metabolism of the drug by the liver, kidney or other tissues</li>
+<li>Elimination of the drug and its metabolites from the body in urine, bile…etc.</li>
+</ol>`
+      },
+      {
+        heading:'Passage of Drugs Across Membranes',
+        text:`For the drug to be absorbed, reach its site of action and eventually be eliminated, it must cross one or more biological membrane barriers.
+
+Drugs cross membranes by one of the following mechanisms:
+
+<div class="highlight"><strong>1. Passive diffusion:</strong> The driving force is the concentration gradient across a membrane separating two body compartments — drug moves from high to low concentration. Rate is determined by ionization and lipid solubility. Unionized molecules are better absorbed than partially or fully ionized. Acidic conditions favour transport of weak acids; alkaline conditions favour weak bases.</div>
+
+<div class="highlight"><strong>2. Active transport (carrier-mediated):</strong> Drugs form complexes with specific membrane constituents called carriers.</div>
+
+<div class="highlight"><strong>3. Filtration:</strong> In the endothelial lining, gaps (fenestrations) between endothelial cells allow materials to pass; exclusion is based only on size.</div>
+
+<div class="highlight"><strong>4. Endocytosis & Exocytosis:</strong> Endocytosis — substance is engulfed and internalized by the cell. Exocytosis — vesicles fuse with cell membrane and discharge their contents.</div>`
+      },
+    ],
+    questions:[
+      {n:17,type:'MCQ',q:'Regarding passive diffusion of drugs across biological membranes, all the following are correct, EXCEPT:',opts:['Ionized molecules are more absorbable than unionized ones','Acidic conditions favour the transport of weak acidic compounds','Alkaline conditions favour the transport of weak basic compounds'],ans:'A'},
+      {n:18,type:'MCQ',q:'If diffusion depends on concentration gradient across a membrane, it is called:',opts:['Passive diffusion','Active transport','Filtration','Endocytosis and exocytosis','None of the above'],ans:'A'},
+      {n:19,type:'MCQ',q:'Drugs form complexes with membrane constituents called carriers in:',opts:['Passive diffusion','Active transport','Filtration','Endocytosis'],ans:'B'},
+      {n:20,type:'MCQ',q:'Filtration through endothelial fenestrations excludes materials based on:',opts:['Charge','Lipid solubility','Size','pH'],ans:'C'},
+    ]
+  },
+  {
+    id:'absorption',
+    num:'03',
+    title:'Drug Absorption',
+    subtitle:'Routes of Administration',
+    color:'amber',
+    content:[
+      {
+        heading:'Definition of Absorption',
+        text:`<strong>Absorption</strong> is the transfer of the drug from its site of administration to the blood stream. The rate and efficiency of absorption depend on the route of administration.`
+      },
+      {
+        heading:'A — Enteral Route',
+        text:`<em>a) Oral administration</em> — the most common route. Drugs are taken by mouth and swallowed. The basic mechanism of absorption from the GIT is by passive diffusion.
+
+<strong>Factors affecting absorption from G.I.T.:</strong>
+<ul>
+<li><em>1. Gastrointestinal motility</em> — many disorders (e.g., migraine) cause gastric stasis and slow drug absorption</li>
+<li><em>2. Splanchnic blood flow</em> — when reduced, there is a decrease in drug absorption</li>
+<li><em>3. Particle size and formulation</em> — particle size is especially important for poorly absorbed drugs such as digoxin; capsules may be designed to delay or prolong absorption</li>
+<li><em>4. Physicochemical factors</em> — e.g., tetracycline forms unabsorbable complex with calcium ions, so calcium-rich food (milk and dairy products) prevents its absorption</li>
+</ul>
+
+<div class="highlight"><strong>Advantages of oral route:</strong> Convenient, economic, usually acceptable, painless, no need for sterility, safe due to slow absorption</div>
+<div class="note"><strong>Disadvantages:</strong> Variable absorption; not suitable for emergency or unconscious patients; first pass metabolism may limit efficacy; some drugs destroyed by gastric acid/digestive enzymes (e.g., penicillin, insulin)</div>
+
+<em>b) Sublingual route</em> — placement of highly lipophilic drugs under the tongue; drug diffuses into the capillary network of the oral cavity and enters systemic circulation. Examples: Nitroglycerine, oxytocin.
+<br><strong>Advantages:</strong> Rapid response, first-pass metabolism bypassed, avoids drug destruction by gastric acid
+
+<em>c) Rectal route</em> — drugs put into the rectum as suppository, enema or ointment.
+<br><strong>Advantages:</strong> First-pass metabolism minimized; useful for nauseated and unconscious patients
+<br><strong>Disadvantages:</strong> Unacceptable to most patients; absorption is irregular; not for irritant drugs`
+      },
+      {
+        heading:'B — Parenteral Route',
+        text:`Administration by injection; used for drugs poorly absorbed from GIT, or when rapid onset is needed.
+
+<em>a) Intravenous (I.V.)</em> — drug delivered directly into the bloodstream. <strong>Fastest route of drug administration.</strong>
+<br>Advantages: Exact concentration obtained; escapes first-pass metabolism; useful for emergency; large volume can be injected
+<br>Disadvantages: Cannot be recalled; may introduce bacteria; haemolysis may occur by too rapid injection
+
+<em>b) Intramuscular (I.M.)</em> — absorption by passive diffusion from injection site to plasma. Aqueous solutions give fast absorption; depot (oily) preparations give slow absorption.
+<br>Advantages: Relatively rapid; useful for depot preparations; avoids first-pass metabolism
+<br>Disadvantages: Painful; requires trained person
+
+<em>c) Subcutaneous (S.C.)</em> — constant and slow absorption providing sustained effect. A vasoconstrictor (e.g., adrenaline) may be added to retard absorption and decrease systemic toxicity.
+<br>Disadvantages: Limited volume; painful; cannot be used for irritant drugs
+
+<em>d) Other parenteral routes:</em> Intra-arterial (localized organ effect); Intrathecal (direct CNS access); Intraperitoneal (animal experiments); Intraosseous (paediatric emergency when IV access unavailable)`
+      },
+      {
+        heading:'C — Inhalation',
+        text:`The alveolar membrane is an important route of entry for drugs. Agents must be gaseous or fine enough (aerosols) to reach the deepest respiratory tree.
+
+<strong>Advantages:</strong> Instant absorption; avoids first-pass metabolism; rapid local effect
+<strong>Disadvantages:</strong> Difficult to regulate dose; needs training; may cause pulmonary irritation; important route for drug abuse`
+      },
+      {
+        heading:'D — Topical Application',
+        text:`Drugs applied locally on:
+<ul>
+<li><em>Mucous membrane</em> — local or systemic effect (e.g., desmopressin for diabetes insipidus)</li>
+<li><em>Skin</em> — outer layer impermeable to water; lipophilic compounds may be absorbed; e.g., nicotine patches for systemic effect</li>
+<li><em>Eye</em> — drug must be lipid soluble to cross conjunctival epithelium; some systemic effects may occur</li>
+</ul>`
+      },
+      {
+        heading:'Bioavailability',
+        text:`<strong>Bioavailability</strong> is the fraction of the administered drug that reaches the systemic circulation in a chemically unchanged form.
+
+<strong>Factors affecting bioavailability:</strong>
+<ul><li>First-pass metabolism</li><li>Solubility of the drug</li><li>Chemical instability</li><li>Nature of the formulation</li></ul>
+
+<strong>Bioequivalence:</strong> Two related drugs are bioequivalent if they show comparable bioavailability and similar times to achieve peak blood concentration.`
+      }
+    ],
+    questions:[
+      {n:21,type:'MCQ',q:'The most common route of drug administration is:',opts:['Sublingual','Rectal','Oral','Intravenous'],ans:'C'},
+      {n:22,type:'MCQ',q:'Factors affecting absorption from G.I.T. include all EXCEPT:',opts:['GIT motility','Splanchnic blood flow','Particle size','Blood brain barrier permeability'],ans:'D'},
+      {n:23,type:'MCQ',q:'Gastrointestinal stasis occurs in:',opts:['Hyperthyroidism','Migraine','Hypertension','Diabetes'],ans:'B'},
+      {n:24,type:'MCQ',q:'Tetracycline absorption is prevented by:',opts:['Coffee','Milk and dairy products','Fruit juice','Water'],ans:'B'},
+      {n:25,type:'MCQ',q:'Advantages of oral route include all EXCEPT:',opts:['Convenient and economic','Safe due to slow absorption','Suitable for emergency cases','No need for sterility'],ans:'C'},
+      {n:26,type:'MCQ',q:'First pass metabolism may limit efficacy — this is a disadvantage of:',opts:['Intravenous route','Sublingual route','Oral route','Inhalation'],ans:'C'},
+      {n:27,type:'TF',q:'Nitroglycerine and oxytocin are examples of drugs given by sublingual route.',opts:['True','False'],ans:'A'},
+      {n:28,type:'MCQ',q:'Sublingual route advantages include:',opts:['Avoids first-pass metabolism','Suitable for all drug types','Slow response','Need for sterility'],ans:'A'},
+      {n:29,type:'MCQ',q:'The fastest route of drug administration:',opts:['Intramuscular','Subcutaneous','Intravenous','Inhalation'],ans:'C'},
+      {n:30,type:'TF',q:'Intravenous injection can not be recalled.',opts:['True','False'],ans:'A'},
+      {n:31,type:'MCQ',q:'Haemolysis may occur from:',opts:['Too slow IV injection','Too rapid IV injection','IM injection','SC injection'],ans:'B'},
+      {n:32,type:'MCQ',q:'Depot preparations are:',opts:['Provide fast absorption','Provide slow absorption','Provide slow metabolism','None'],ans:'B'},
+      {n:33,type:'MCQ',q:'Aqueous solutions of I.M. injection provide:',opts:['Fast absorption','Slow elimination','Slow absorption','All of the above'],ans:'A'},
+      {n:34,type:'TF',q:'Subcutaneous injection provides a limited volume of injection.',opts:['True','False'],ans:'A'},
+      {n:35,type:'MCQ',q:'Intra-arterial injection is used when:',opts:['Unconscious patient','Emergency','Localized effect on a particular organ','Rapid action needed'],ans:'C'},
+      {n:36,type:'MCQ',q:'Inhalation route can produce:',opts:['Systemic effect only','Local effect only','Both systemic and local effects','Neither'],ans:'C'},
+      {n:37,type:'TF',q:'Aerosols provide instant absorption of drugs.',opts:['True','False'],ans:'A'},
+      {n:38,type:'MCQ',q:'Desmopressin is applied:',opts:['On skin','On mucous membrane','By inhalation','Orally'],ans:'B'},
+      {n:39,type:'MCQ',q:'Bioavailability is:',opts:['The fraction of administered drug that reaches systemic circulation unchanged','The time to achieve peak concentration','The total amount of drug in the body','The rate of drug excretion'],ans:'A'},
+      {n:40,type:'MCQ',q:'Factors affecting bioavailability include:',opts:['Nature of the formulation','Solubility of the drug','First pass metabolism','(a and c)'],ans:'D'},
+      {n:41,type:'TF',q:'Chemical instability increases bioavailability.',opts:['True','False'],ans:'B'},
+      {n:42,type:'MCQ',q:'Two bioequivalent drugs show:',opts:['Same chemical structure','Comparable bioavailability and similar times to peak concentration','Same trade name','Same dose'],ans:'B'},
+      {n:43,type:'MCQ',q:'One advantage of rectal route is:',opts:['First-pass metabolism is minimized','Fast absorption','Suitable for all drugs','No irritation'],ans:'A'},
+      {n:44,type:'MCQ',q:'Drugs provides local and systemic effects when applied:',opts:['Inhalation','Topically','Rectally','All of the above','(a) and (c)'],ans:'D'},
+      {n:45,type:'MCQ',q:'Rapid dilution occurs in:',opts:['I.V. injection','Oral administration','Too rapid injection','External use','None of the above'],ans:'A'},
+    ]
+  },
+  {
+    id:'distribution',
+    num:'04',
+    title:'Drug Distribution',
+    subtitle:'From Blood to Tissues',
+    color:'blue',
+    content:[
+      {
+        heading:'Drug Distribution',
+        text:`<strong>Drug distribution</strong> is the process by which a drug reversibly leaves the blood stream and enters the interstitium and/or the cells of the tissue.
+
+The rate, sequence and extent of distribution depend on many factors:`
+      },
+      {
+        heading:'Factors Affecting Distribution',
+        text:`<em>1. Blood flow</em> — blood flow to the brain, liver and kidney is greater than to skeletal muscles; adipose tissue has a still lower rate. Drugs will be distributed firstly to the highly perfused organs and then to the less perfused organs and tissues.
+
+<em>2. Capillary permeability</em> — affected by:
+<ul>
+<li><strong>Capillary structure:</strong> In the liver there are large fenestrations between endothelial cells, allowing free drug exchange. In the brain, the capillary structure is continuous and there are tight junctions forming the <em>Blood-Brain Barrier (BBB)</em>. To cross the BBB, the drug must be highly lipid soluble or be actively transported.</li>
+<li><strong>Drug structure:</strong> Hydrophobic drugs readily cross biological membranes due to lipid solubility. Hydrophilic drugs must transfer through slit junctions.</li>
+</ul>
+
+<em>3. Binding of drugs to plasma proteins</em>
+<ul>
+<li>Drug molecules may bind to plasma proteins</li>
+<li><strong>Bound drugs are pharmacologically inactive</strong>; free drugs are active</li>
+<li>Plasma albumin binds mainly <em>acidic drugs</em>; basic drugs may be bound to β-globulin and acid glycoprotein</li>
+<li>Extensive protein binding usually <strong>slows drug elimination</strong></li>
+<li>Binding is a reversible, non-specific process</li>
+<li>Competition between drugs for protein binding may lead to <em>drug interactions</em></li>
+</ul>`
+      },
+      {
+        heading:'Drug Redistribution',
+        text:`Strongly lipophilic drugs given I.V. go through several phases of distribution — initially to highly perfused organs, then progressively to less perfused tissues. <strong>Redistribution of the drug can result in an abrupt termination of its effect.</strong>
+
+<div class="highlight"><strong>Example:</strong> Thiopental — onset of anaesthesia is instantaneous and the duration is ultra-short. The drug equilibrates rapidly between blood and CNS. Soon after peak brain concentration is reached, the drug redistributes to muscles and fat, leading to <strong>termination of anaesthesia</strong>.</div>`
+      }
+    ],
+    questions:[
+      {n:46,type:'MCQ',q:'Drug will be distributed firstly to:',opts:['Skeletal muscles','Brain','Fat','GIT','None of above'],ans:'B'},
+      {n:47,type:'TF',q:'Brain, liver and kidney are highly perfused organs.',opts:['True','False'],ans:'A'},
+      {n:48,type:'TF',q:'Adipose tissue has a lower rate of blood flow.',opts:['True','False'],ans:'A'},
+      {n:49,type:'MCQ',q:'Drug crosses the Blood-Brain Barrier by being:',opts:['Water soluble','Lipid soluble','Ionized','(b-c)'],ans:'B'},
+      {n:50,type:'MCQ',q:'Plasma albumin binds mainly:',opts:['Acidic drugs','Basic drugs','Neutral drugs','All above','None above'],ans:'A'},
+      {n:51,type:'MCQ',q:'Acid glycoprotein binds mainly:',opts:['Acidic drugs','Basic drugs','Irreversible binding','(a and c)','None'],ans:'B'},
+      {n:52,type:'MCQ',q:'Large fenestrations between endothelial cells are found in:',opts:['Liver','Brain','Skeletal muscles','Adipose tissues'],ans:'A'},
+      {n:53,type:'MCQ',q:'What is the importance of plasma protein binding of drugs?',opts:['Bound drugs are active','Free drugs are active','Increases drug elimination','Prevents drug distribution'],ans:'B'},
+      {n:54,type:'MCQ',q:'Blood Brain Barrier (BBB):',opts:['Allows all drugs to pass freely','Requires drugs to be highly lipid soluble to cross','Is absent in humans','Is permeable only to water-soluble drugs'],ans:'B'},
+      {n:55,type:'TF',q:'Blood brain barrier is formed by tightly juxtaposed endothelial cells.',opts:['True','False'],ans:'A'},
+      {n:56,type:'TF',q:'Plasma albumin binds mainly basic drugs.',opts:['True','False'],ans:'B'},
+      {n:57,type:'MCQ',q:'Drug binding to plasma protein:',opts:['Irreversible process','Slows elimination','Increases pharmacological action','Increases penetration'],ans:'B'},
+      {n:58,type:'TF',q:'Highly water-soluble drugs cross the blood-brain barrier.',opts:['True','False'],ans:'B'},
+      {n:59,type:'MCQ',q:'Competition between drugs for protein binding may lead to:',opts:['Increased action','Increased absorption','Drug-drug interactions','(a and c)','None of the above'],ans:'C'},
+      {n:60,type:'MCQ',q:'Redistribution of the drug can result in:',opts:['Increase drug action','Decrease drug action','Termination of effect','None'],ans:'C'},
+      {n:61,type:'TF',q:'Thiopental has an instantaneous onset and ultra-short duration of action.',opts:['True','False'],ans:'A'},
+      {n:62,type:'MCQ',q:'Extensive plasma protein binding may result in all of the following, EXCEPT:',opts:['Slow clearance','Small volume of distribution','Short duration of action','Drug interaction'],ans:'C'},
+    ]
+  },
+  {
+    id:'metabolism',
+    num:'05',
+    title:'Drug Metabolism',
+    subtitle:'Biotransformation',
+    color:'rose',
+    content:[
+      {
+        heading:'Overview of Drug Metabolism',
+        text:`Drug metabolism is the <strong>biochemical transformation</strong> of the compound to another chemical form that is usually more polar (water soluble) than the original molecule.
+
+Renal excretion of unchanged drugs plays only a modest role because lipophilic compounds filtered through the glomeruli are largely reabsorbed from renal tubules. Therefore, biotransformation to hydrophilic metabolites is essential for the termination of therapeutic action and elimination.
+
+Generally, metabolic reactions generate more polar, inactive metabolites that are readily excreted. But in some cases, metabolites with potent activity or toxic effects are generated.
+
+<strong>The major site for drug metabolism is the liver.</strong> However, kidneys, intestine, skin, plasma and lungs also play a role.`
+      },
+      {
+        heading:'Phase I Reactions',
+        text:`Phase I reactions introduce a functional group to the drug molecule leading in most cases to more polar form and generally resulting in loss of pharmacological activity. However, metabolites may sometimes be <em>more reactive or more toxic</em> than the parent drug.
+
+<strong>Main reactions of Phase I:</strong>
+<ul><li>Oxidation</li><li>Reduction</li><li>Hydrolysis</li><li>Dehalogenation</li></ul>
+
+The enzymes responsible are mostly present in the endoplasmic reticulum (microsomes) of the liver — called <strong>microsomal enzymes</strong> such as microsomal mixed function oxidase (MFO) or <em>cytochrome P-450 enzymes</em>.
+
+<div class="highlight"><strong>Enzyme Induction:</strong> A drug may induce its own metabolism (metabolic tolerance) and/or the metabolism of other drugs, leading to reduced activity. Examples of inducers: <em>phenytoin, barbiturate, carbamazepine, rifampicin, glutethimide</em></div>
+
+<div class="note"><strong>Enzyme Inhibition:</strong> Inhibition reduces metabolism of other drugs, leading to enhancement of activity or even toxicity. Examples: <em>cimetidine, chloramphenicol, disulfiram, erythromycin, isoniazid</em></div>`
+      },
+      {
+        heading:'Phase II Reactions',
+        text:`Phase II reaction is a <strong>conjugation reaction</strong>. If the Phase I metabolite is sufficiently polar, it can be excreted by the kidneys. Many Phase I metabolites are too lipophilic, so they act as substrates for Phase II reactions. Conjugation with glucuronic acid, sulfuric acid or amino acid results in polar, pharmacologically inactive, readily excretable molecules.
+
+<strong>Glucuronidation is the most common conjugation reaction.</strong>
+
+<div class="note">Neonates are deficient in the conjugating system, so drugs that depend on conjugation for elimination may cause serious side effects. Example: <em>Chloramphenicol causes Gray Baby Syndrome</em> when given to neonates due to deficiency in conjugating mechanisms.</div>`
+      }
+    ],
+    questions:[
+      {n:63,type:'MCQ',q:'The major site for drug metabolism:',opts:['Kidney','Liver','Lungs','Skin'],ans:'B'},
+      {n:64,type:'TF',q:'Metabolism of drugs mainly occurs in the kidney.',opts:['True','False'],ans:'B'},
+      {n:65,type:'MCQ',q:'Phase I reactions include:',opts:['Glucuronidation','Acetylation','Oxidation','Conjugation with sulfate'],ans:'C'},
+      {n:66,type:'MCQ',q:'Phase II reactions are:',opts:['Oxidation reactions','Reduction reactions','Conjugation reactions','Hydrolysis reactions'],ans:'C'},
+      {n:67,type:'TF',q:'Glucuronidation is the most common conjugation reaction.',opts:['True','False'],ans:'A'},
+      {n:68,type:'TF',q:'Dehalogenation is the most common conjugation reaction.',opts:['True','False'],ans:'B'},
+      {n:69,type:'MCQ',q:'Cytochrome P-450 enzymes are involved in:',opts:['Phase I metabolic reaction','Phase II metabolic reaction','Both','None'],ans:'A'},
+      {n:70,type:'MCQ',q:'Microsomal enzyme induction leads to:',opts:['Increased drug effect','Decreased metabolism of other drugs','Reduced activity of other drugs','Increased toxicity'],ans:'C'},
+      {n:71,type:'MCQ',q:'Phenytoin is:',opts:['Enzyme inhibitor','Enzyme inducer','Does not affect enzyme','(a and b)','None'],ans:'B'},
+      {n:72,type:'TF',q:'Carbamazepine is an enzyme inducer.',opts:['True','False'],ans:'A'},
+      {n:73,type:'MCQ',q:'Cimetidine is:',opts:['Enzyme inducer','Enzyme inhibitor','Decreases toxicity','(b and c)','None'],ans:'B'},
+      {n:74,type:'TF',q:'Disulfiram acts as an enzyme inhibitor.',opts:['True','False'],ans:'A'},
+      {n:75,type:'MCQ',q:'Grapefruit acts as:',opts:['Enzyme inhibitor','Enzyme inducer','Does not affect metabolism','Depends on concentration'],ans:'A'},
+      {n:76,type:'MCQ',q:'Glutethimide is:',opts:['Enzyme inducer','Enzyme inhibitor','Changes urine pH','Changes blood flow','None'],ans:'A'},
+      {n:77,type:'TF',q:'Isoniazid is both an enzyme inducer and inhibitor.',opts:['True','False'],ans:'A'},
+      {n:78,type:'MCQ',q:'Gray baby syndrome is caused by:',opts:['Tetracycline','Chloramphenicol','Penicillin','Aspirin'],ans:'B'},
+      {n:79,type:'MCQ',q:'The major sites for drug metabolism in two phases is the liver:',opts:['True','False'],ans:'A'},
+    ]
+  },
+  {
+    id:'elimination',
+    num:'06',
+    title:'Drug Elimination',
+    subtitle:'Excretion Pathways',
+    color:'green',
+    content:[
+      {
+        heading:'Routes of Drug Elimination',
+        text:`Removal of drugs and their metabolites from the body may occur via a number of routes. <strong>The most important route is through the kidneys into urine.</strong>
+
+Other routes: bile, sweat, saliva, feces, exhalation, tears and breast milk.
+
+Polar compounds are readily excreted while lipid-soluble drugs are not readily excreted until metabolized to more polar compounds.`
+      },
+      {
+        heading:'Renal Excretion',
+        text:`Renal excretion involves three processes:
+
+<em>1. Glomerular filtration</em> — Free drugs (not bound to plasma proteins) are readily filtered through the glomerulus.
+
+<em>2. Active tubular secretion</em> — Drugs not transferred into the glomerular filtrate leave the glomeruli through efferent arterioles and are actively secreted into proximal tubules. Two energy-requiring systems: one for anions and one for cations. These transport systems are <strong>not specific</strong>, so competition between drugs for the carrier may occur, leading to drug-drug interactions.
+
+<em>3. Passive tubular reabsorption</em> — Unionized (lipid-soluble) drugs diffuse back to systemic circulation. <strong>Manipulating urine pH</strong> to increase the ionized form minimizes back-diffusion and increases excretion.
+
+<div class="highlight">In alkaline urine, weak acids are ionized and readily excreted. In acidic urine, weak bases are more ionized and more readily excreted. Example: <em>Na-bicarbonate is given to treat aspirin overdose</em> (aspirin is a weak acid; alkaline urine ionizes it, preventing reabsorption).</div>`
+      },
+      {
+        heading:'Biliary Excretion & Enterohepatic Circulation',
+        text:`Many drug metabolites formed in the liver are excreted into the intestinal tract through bile. Both organic anions and cations are actively transported into bile.
+
+<strong>Enterohepatic circulation:</strong> Many hydrophilic drug conjugates (particularly glucuronides) are concentrated in bile and excreted in the intestine where the glucuronide is hydrolyzed, releasing the free drug once more, which can be reabsorbed. The cycle is then repeated. This <em>prolongs drug action</em>.`
+      }
+    ],
+    questions:[
+      {n:80,type:'MCQ',q:'The most important route of drug elimination:',opts:['Bile','Sweat','Kidneys (urine)','Lungs'],ans:'C'},
+      {n:81,type:'MCQ',q:'Renal excretion of unchanged drugs plays only a modest role in overall elimination because:',opts:['Kidneys are inefficient','Lipophilic compounds are reabsorbed from renal tubules','Drugs are too large to filter','Drugs bind to urine proteins'],ans:'B'},
+      {n:82,type:'TF',q:'Renal excretion of unchanged drugs plays only a modest role in the overall elimination of most drugs.',opts:['True','False'],ans:'A'},
+      {n:83,type:'MCQ',q:'Free (unbound) drugs are readily filtered through the glomerulus by:',opts:['Active tubular secretion','Passive tubular reabsorption','Glomerular filtration','Endocytosis'],ans:'C'},
+      {n:84,type:'MCQ',q:'Competition between drugs for the tubular carrier may lead to:',opts:['Increased action','Increased absorption','Drug-drug interactions','(a and c)','None'],ans:'C'},
+      {n:85,type:'MCQ',q:'In alkaline urine, weak acids are:',opts:['Unionized and reabsorbed','Ionized and readily excreted','Not affected','More toxic'],ans:'B'},
+      {n:86,type:'TF',q:'Na-bicarbonate is used to treat Aspirin toxicity.',opts:['True','False'],ans:'A'},
+      {n:87,type:'MCQ',q:'Manipulating urine pH is used to:',opts:['Increase the ionized form of the drug','Decrease the ionized form of the drug','Decrease excretion of the drug','Not important in Pharmacology'],ans:'A'},
+      {n:88,type:'MCQ',q:'Enterohepatic circulation results in:',opts:['Prolonged drug action','Prolonged drug toxicity','Increased urine elimination','All of above','(a and b)'],ans:'A'},
+      {n:89,type:'TF',q:'Enterohepatic circulation prolongs drug action.',opts:['True','False'],ans:'A'},
+    ]
+  },
+  {
+    id:'pharmacodynamics',
+    num:'07',
+    title:'Pharmacodynamics',
+    subtitle:'Drug-Receptor Interactions',
+    color:'teal',
+    content:[
+      {
+        heading:'Definition',
+        text:`<strong>Pharmacodynamics</strong> is the study of the biochemical and physiological effects of drugs and their mechanisms of actions.`
+      },
+      {
+        heading:'Drug-Receptor Interaction',
+        text:`The effect of most drugs results from their interaction with <strong>macromolecular components</strong> of the organism known as receptors. These interactions alter the function of this component, leading to biochemical and physiological changes.
+
+Receptors are located on the cell surface or inside the cells. Drugs bind to receptors in a lock-and-key model:
+
+<div class="highlight"><strong>Drug + Receptor = Drug-Receptor complex → Effect</strong></div>
+
+<strong>Types of receptors:</strong>
+<ul>
+<li><em>Ion channel-linked receptors</em> — e.g., local anaesthetics bind to voltage-gated sodium channels leading to blockade of neuronal depolarization</li>
+<li><em>G protein-linked receptors</em> — e.g., β-adrenergic receptors</li>
+<li><em>Enzyme-linked receptors</em> — e.g., receptors for insulin are linked to tyrosine kinase</li>
+<li><em>Intracellular receptors</em> — e.g., receptors for steroidal hormones, thyroid hormones and vitamin D</li>
+</ul>`
+      },
+      {
+        heading:'Dose-Response Relationships',
+        text:`The dose-response curve is produced by plotting the dose of the drug against its response. The curve is not linear because:
+<ul>
+<li>Below a minimum threshold — no demonstrable effect</li>
+<li>Above a certain ceiling — no incremental influence (maximal effect reached)</li>
+</ul>
+
+<strong>The shape of the dose-response curve can be improved by plotting in a logarithmic scale</strong> (hyperbolic segment becomes sigmoid).
+
+<strong>Efficacy</strong> — the maximal response produced by the drug
+
+<strong>Potency</strong> — the effective dose concentration; the measure of how much drug is required to elicit a given response
+
+<strong>Effective Dose 50 (ED50)</strong> — the dose that produces 50% of a given response
+
+<strong>Lethal Dose 50 (LD50)</strong> — the dose that kills 50% of the animals
+
+<div class="highlight"><strong>Therapeutic Index (TI) = LD₅₀/ED₅₀</strong> — The higher the therapeutic index, the safer the drug.</div>
+
+<strong>Types of response:</strong>
+<ul>
+<li><em>Graded response</em> — strength of effect depends on drug concentration at the receptor site</li>
+<li><em>Quantal response</em> — all-or-nothing (e.g., death or loss of righting reflex)</li>
+</ul>`
+      },
+      {
+        heading:'Agonists & Antagonists',
+        text:`<strong>Agonists</strong> are drugs that activate receptors when they occupy them; they may be:
+<ul>
+<li><em>Full agonists</em> — maximal response corresponds to the full response of the tissue; high efficacy (e.g., Acetylcholine on cholinergic receptors)</li>
+<li><em>Partial agonists</em> — maximal response falls below the tissue maximum; produce sub-maximal effect; intermediate efficacy (e.g., Pentazocine on opioid receptors)</li>
+</ul>
+
+<strong>Antagonists</strong> are drugs that bind to receptors without activating them. <em>Efficacy of antagonist = zero.</em>
+
+<strong>Types of antagonists:</strong>
+<ul>
+<li><em>Competitive (reversible)</em> — in the presence of a fixed agonist concentration, increasing antagonist concentration progressively inhibits the agonist response. The agonist dose-response curve shifts to the right. Example: <strong>Isoprenaline is competitively antagonized by propranolol</strong></li>
+<li><em>Non-competitive (irreversible)</em> — antagonist binding is irreversible; receptor is unavailable for agonist binding. Increasing agonist concentration does NOT overcome the blockade</li>
+</ul>
+
+<strong>Other mechanisms of drug antagonism:</strong>
+<ul>
+<li><em>Chemical antagonism</em> — two drugs combined lose one effect; e.g., dimercaprol forms an inactive complex with metal ions (in heavy metal toxicity)</li>
+<li><em>Physiological antagonism</em> — two drugs acting on different receptors produce opposing physiological effects; e.g., antagonism of bronchoconstrictor action of histamine by adrenaline's bronchodilating action</li>
+</ul>`
+      }
+    ],
+    questions:[
+      {n:90,type:'MCQ',q:'β-adrenergic receptors are linked as:',opts:['Ion-channel','G-protein','Enzyme','Intracellular','None'],ans:'B'},
+      {n:91,type:'MCQ',q:'Dose response curve is improved by:',opts:['Mathematical scale','Logarithmic scale','Minimum threshold','None of above','All'],ans:'B'},
+      {n:92,type:'TF',q:'Steroidal hormones act on G-protein linked receptors.',opts:['True','False'],ans:'B'},
+      {n:93,type:'MCQ',q:'Effective dose concentration is:',opts:['Efficacy','Potency','Graded response','ED50','LD50'],ans:'B'},
+      {n:94,type:'MCQ',q:'The dose of the drug that produces 50% response is called:',opts:['LD50','ED50','Efficacy','Potency','Righting reflex'],ans:'B'},
+      {n:95,type:'MCQ',q:'Loss of righting reflex is:',opts:['All response','None response','Graded response','Quantal response'],ans:'D'},
+      {n:96,type:'TF',q:'The higher the therapeutic index, the safer the drug.',opts:['True','False'],ans:'A'},
+      {n:97,type:'MCQ',q:'LD50 is:',opts:['The therapeutic index','The dose producing 50% of a given response','The dose that kills 50% of animals','The dose producing 50% of maximum response'],ans:'C'},
+      {n:98,type:'MCQ',q:'Therapeutic index (TI) is:',opts:['ED50/LD50','LD50/ED50','Dose that kills 50%','Dose that produces 50% response'],ans:'B'},
+      {n:99,type:'MCQ',q:'Maximal response of drug is:',opts:['Potency','ED50','LD50','Efficacy','None'],ans:'D'},
+      {n:100,type:'MCQ',q:'Drug that produces maximal response is:',opts:['Partial agonist','Full agonist','Antagonist','Weak agonist','None'],ans:'B'},
+      {n:101,type:'MCQ',q:'Efficacy of antagonist is:',opts:['Low','Medium','High','Zero','None'],ans:'D'},
+      {n:102,type:'MCQ',q:'Partial agonist produces:',opts:['Maximum response','No response','Intermediate response','None of above','All of above'],ans:'C'},
+      {n:103,type:'MCQ',q:'Pentazocine is:',opts:['Partial antagonist','Full agonist','Partial agonist','Full antagonist'],ans:'C'},
+      {n:104,type:'TF',q:'Pentazocine produces a sub-maximal effect.',opts:['True','False'],ans:'A'},
+      {n:105,type:'MCQ',q:'Competitive antagonist:',opts:['Binds irreversibly to receptors','Shifts dose-response curve to the right','Decreases maximal response','Has high efficacy'],ans:'B'},
+      {n:106,type:'MCQ',q:'Isoprenaline is competitively antagonized by:',opts:['Aspirin','Panadol','Propranolol','Verapamil','None of the above'],ans:'C'},
+      {n:107,type:'TF',q:'In competitive antagonism, the agonist dose-response curve shifts to the right.',opts:['True','False'],ans:'A'},
+      {n:108,type:'MCQ',q:'Dimercaprol is used for:',opts:['Aspirin toxicity','Heavy metal toxicity','Physiological antagonism','(b-c)'],ans:'B'},
+      {n:109,type:'MCQ',q:'Dimercaprol forms an inactive complex with metal ions — this is:',opts:['Competitive antagonism','Non-competitive antagonism','Chemical antagonism','Physiological antagonism'],ans:'C'},
+      {n:110,type:'MCQ',q:'Physiological antagonism involves two drugs acting on:',opts:['Same receptor','Different receptors','DNA','Lipid membrane'],ans:'B'},
+    ]
+  },
+  {
+    id:'pharmacotherapeutics',
+    num:'08',
+    title:'Pharmacotherapeutics',
+    subtitle:'Factors Influencing Drug Effects',
+    color:'amber',
+    content:[
+      {
+        heading:'Pharmacotherapeutics',
+        text:`Pharmacotherapeutics deals with the applied or clinical pharmacology concerned with the use of drugs in the treatment and prevention of diseases.`
+      },
+      {
+        heading:'Individual Variation in Drug Response',
+        text:`Variability in the effect of a drug results from:
+<ul>
+<li><em>Pharmacokinetic variation</em> — differing concentrations of the drug at the site of action</li>
+<li><em>Pharmacodynamic variation</em> — differing pharmacological responses to the same drug concentration</li>
+</ul>`
+      },
+      {
+        heading:'Factors Influencing Drug Effects',
+        text:`<em>1. Age</em>
+<ul>
+<li>At birth and old age, renal and hepatic functions are generally impaired — drug effects may be prolonged and accumulation may occur</li>
+<li>Body composition changes with age — fat is a greater proportion in elderly, causing changes in volume of distribution (increased for lipid-soluble drugs like diazepam; reduced for polar drugs like digoxin)</li>
+<li>Physiological factors in elderly (e.g., impaired cardiovascular reflexes) may alter drug effects</li>
+<li>Pathological factors (e.g., hypothermia — common in old age) can markedly prolong plasma t½ for many drugs</li>
+<li>Elderly people consume more drugs → increased risk of drug interactions</li>
+</ul>
+
+<em>2. Genetic Factors</em>
+<ul>
+<li>Genetic variation is an important source of pharmacokinetic variability</li>
+<li>Example: Elimination of isoniazid depends mainly on acetylation. Patients are either fast or slow acetylators:
+  <ul>
+  <li><em>Peripheral neuropathy</em> — greater incidence in slow acetylators</li>
+  <li><em>Hepatotoxicity</em> — greater incidence in fast acetylators</li>
+  </ul>
+</li>
+<li>Racial differences: e.g., some people of Asian descent metabolize ethanol differently, producing higher plasma levels of acetaldehyde → higher incidence of flushing</li>
+</ul>
+
+<em>3. Disease</em>
+<ul>
+<li>Impaired renal or hepatic functions may cause toxicity by prolonged drug effects</li>
+<li>Drug absorption slowed in conditions causing gastric stasis (e.g., migraine)</li>
+<li>Hypothyroidism is associated with increased sensitivity to pethidine and several widely used drugs</li>
+</ul>
+
+<em>4. Food Intake</em>
+<ul>
+<li>Absorption of most drugs is delayed if taken after meals</li>
+<li>Calcium in milk/dairy products forms complex with tetracycline and retards its absorption</li>
+<li>Grapefruit inhibits some hepatic microsomal enzymes → decreases metabolism of some drugs</li>
+</ul>
+
+<em>5. Drug Interactions</em>
+<ul>
+<li>The effect of a drug may be increased, decreased or otherwise altered by concurrent administration of another drug</li>
+<li>Drug interactions are many and varied</li>
+<li><strong>The rule is: if in doubt, don't give the drugs together</strong></li>
+</ul>`
+      }
+    ],
+    questions:[
+      {n:111,type:'MCQ',q:'Hypothyroidism is associated with increased sensitivity to:',opts:['Pethidine','Aspirin','Warfarin','All of above','None'],ans:'A'},
+      {n:112,type:'MCQ',q:'Hypothermia in old age leads to:',opts:['Shortened plasma t½','No effect on plasma t½','Prolonged elimination','Prolonged plasma t½','None'],ans:'D'},
+      {n:113,type:'MCQ',q:'Peripheral neuropathy from isoniazid is related to:',opts:['Slow acetylation','Intermediate acetylation','Fast acetylation','None','All'],ans:'A'},
+      {n:114,type:'TF',q:'Hepatotoxicity from isoniazid is due to fast acetylators.',opts:['True','False'],ans:'A'},
+      {n:115,type:'MCQ',q:'Absorption of most drugs is delayed if:',opts:['Taken before meals','Taken after meals','Taken within meals','All above','None'],ans:'B'},
+      {n:116,type:'MCQ',q:'Grapefruit inhibits most microsomal enzymes leading to:',opts:['Decreased metabolism','Increased metabolism','Flushing','All','None'],ans:'A'},
+      {n:117,type:'TF',q:'Absorption of most drugs is delayed if taken after meals.',opts:['True','False'],ans:'A'},
+      {n:118,type:'MCQ',q:'Different pharmacological response to the same drug concentration is:',opts:['Pharmacokinetic variation','Pharmacodynamic variation','Pharmacotherapeutic variation','All','None'],ans:'B'},
+      {n:119,type:'TF',q:'Differing concentration of drug at site of action is pharmacokinetic variation.',opts:['True','False'],ans:'A'},
+      {n:120,type:'MCQ',q:'Drug interactions may lead to:',opts:['Increased effect of drug','Decreased effect of drug','Altered effect of drug','All of the above'],ans:'D'},
+      {n:121,type:'TF',q:'Drug interactions rule: if in doubt, don\'t give the drugs together.',opts:['True','False'],ans:'A'},
+      {n:122,type:'TF',q:'Grapefruit decreases the metabolism of most drugs.',opts:['True','False'],ans:'A'},
+    ]
+  }
+];
+
+/* ──────────────────────────────────────────────────
+   STATE
+────────────────────────────────────────────────── */
+let currentFilter = 'all';
+let searchTerm = '';
+let answersShown = {};  // {sectionId: boolean}
+let viewedQs = new Set();
+
+function loadState(){
+  try {
+    const s = localStorage.getItem('pharma_study_v1');
+    if(s){
+      const d = JSON.parse(s);
+      viewedQs = new Set(d.viewed||[]);
+      answersShown = d.answersShown||{};
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{
+    localStorage.setItem('pharma_study_v1', JSON.stringify({
+      viewed: [...viewedQs],
+      answersShown
+    }));
+  }catch(e){}
+}
+
+/* ──────────────────────────────────────────────────
+   RENDER
+────────────────────────────────────────────────── */
+function render(){
+  renderSidebar();
+  renderSections();
+  updateProgress();
+  document.getElementById('totalQCount').textContent = getTotalQ() + ' questions';
+}
+
+function getTotalQ(){
+  return SECTIONS.reduce((a,s)=>a+s.questions.length,0);
+}
+
+function renderSidebar(){
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = '<div class="nav-section-title">Sections</div>' +
+    SECTIONS.map(s=>`
+      <a class="nav-item" href="#section-${s.id}" onclick="closeSidebar()">
+        <span>${s.num} — ${s.title}</span>
+        <span class="nav-badge">${s.questions.length}Q</span>
+      </a>
+    `).join('');
+}
+
+function renderSections(){
+  const container = document.getElementById('sectionsContainer');
+  container.innerHTML = SECTIONS.map(s => renderSection(s)).join('');
+}
+
+function renderSection(s){
+  const isOpen = true; // default open
+  const visibleQs = s.questions.filter(q => filterQ(q));
+  const mcqCount = s.questions.filter(q=>q.type==='MCQ').length;
+  const tfCount = s.questions.filter(q=>q.type==='TF').length;
+
+  return `
+<div class="section-card open" id="section-${s.id}">
+  <div class="section-header" onclick="toggleSection('${s.id}')">
+    <div class="section-num" style="border-color:var(--${s.color}30);color:var(--${s.color})">${s.num}</div>
+    <div class="section-title-wrap">
+      <div class="section-title">${s.title}</div>
+      <div class="section-subtitle">${s.subtitle} · ${mcqCount} MCQ · ${tfCount} T/F</div>
+    </div>
+    <svg class="section-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="section-body" id="body-${s.id}">
+    ${s.content.map(c=>renderContent(c)).join('')}
+    ${visibleQs.length>0 ? `
+    <div class="q-divider">
+      <div class="q-divider-line"></div>
+      <div class="q-divider-label">Practice Questions</div>
+      <div class="q-divider-line"></div>
+    </div>
+    <div id="qs-${s.id}">
+      ${visibleQs.map(q=>renderQ(s.id,q)).join('')}
+    </div>
+    ` : ''}
+  </div>
+  <div class="section-controls">
+    <div class="q-stats">${s.questions.length} questions in this section</div>
+    <button class="toggle-answers-btn ${answersShown[s.id]?'showing':''}" id="toggle-btn-${s.id}" onclick="toggleSectionAnswers('${s.id}')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><${answersShown[s.id]?'path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"':'circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"'}/>
+      ${answersShown[s.id]?'Hide Answers':'Show Answers'}
+    </button>
+  </div>
+</div>`;
+}
+
+function renderContent(c){
+  return `
+<div class="content-text">
+  <h4>${c.heading}</h4>
+  ${c.text.replace(/\n\n/g,'<br><br>').replace(/\n/g,' ')}
+</div>`;
+}
+
+function renderQ(sectionId, q){
+  const letters = ['A','B','C','D','E','F'];
+  const isVisible = filterQ(q) && matchSearch(q);
+  const revealClass = answersShown[sectionId] ? 'shown' : '';
+
+  const optsHtml = q.opts.map((o,i)=>{
+    const letter = letters[i];
+    const isCorrect = letter === q.ans;
+    const correctClass = (answersShown[sectionId] && isCorrect) ? 'correct' : '';
+    return `<div class="q-opt ${correctClass}" id="opt-${sectionId}-q${q.n}-${letter}">
+      <span class="q-opt-letter">${letter}</span>
+      <span>${o}</span>
+    </div>`;
+  }).join('');
+
+  const answerText = q.opts[letters.indexOf(q.ans)];
+
+  return `
+<div class="q-card ${isVisible?'':'hidden-by-filter'}" id="qcard-${sectionId}-${q.n}" data-type="${q.type}" data-text="${(q.q+''+q.opts.join(' ')).toLowerCase()}">
+  <div class="q-card-head">
+    <span class="q-badge ${q.type.toLowerCase()}">${q.type}</span>
+    <div class="q-text"><strong style="color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:.78rem">${q.n}.</strong> ${q.q}</div>
+  </div>
+  <div class="q-options">${optsHtml}</div>
+  <div class="q-answer-reveal ${revealClass}" id="reveal-${sectionId}-q${q.n}">
+    <div class="q-answer-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Correct answer: <strong>${q.ans}</strong> — ${answerText}
+    </div>
+  </div>
+</div>`;
+}
+
+/* ──────────────────────────────────────────────────
+   INTERACTIONS
+────────────────────────────────────────────────── */
+function toggleSection(id){
+  const card = document.getElementById('section-'+id);
+  card.classList.toggle('open');
+}
+
+function expandAll(){
+  document.querySelectorAll('.section-card').forEach(c=>c.classList.add('open'));
+}
+function collapseAll(){
+  document.querySelectorAll('.section-card').forEach(c=>c.classList.remove('open'));
+}
+
+function toggleSectionAnswers(sectionId){
+  answersShown[sectionId] = !answersShown[sectionId];
+  const section = SECTIONS.find(s=>s.id===sectionId);
+  const show = answersShown[sectionId];
+
+  section.questions.forEach(q=>{
+    const letters=['A','B','C','D','E','F'];
+    const reveal = document.getElementById(`reveal-${sectionId}-q${q.n}`);
+    if(reveal) reveal.classList.toggle('shown', show);
+
+    q.opts.forEach((_,i)=>{
+      const letter = letters[i];
+      const optEl = document.getElementById(`opt-${sectionId}-q${q.n}-${letter}`);
+      if(optEl){
+        optEl.classList.toggle('correct', show && letter===q.ans);
+      }
+    });
+
+    if(show) viewedQs.add(`${sectionId}-q${q.n}`);
+  });
+
+  const btn = document.getElementById(`toggle-btn-${sectionId}`);
+  if(btn){
+    btn.classList.toggle('showing', show);
+    btn.innerHTML = show ?
+      `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg> Hide Answers` :
+      `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg> Show Answers`;
+  }
+
+  updateProgress();
+  saveState();
+}
+
+function showAllAnswers(){
+  SECTIONS.forEach(s=>{ answersShown[s.id]=false; toggleSectionAnswers(s.id); });
+}
+function hideAllAnswers(){
+  SECTIONS.forEach(s=>{ if(answersShown[s.id]){ answersShown[s.id]=true; toggleSectionAnswers(s.id);} });
+}
+
+function filterQ(q){
+  if(currentFilter==='all') return true;
+  if(currentFilter==='MCQ') return q.type==='MCQ';
+  if(currentFilter==='TF') return q.type==='TF';
+  return true;
+}
+function matchSearch(q){
+  if(!searchTerm) return true;
+  const t = searchTerm.toLowerCase();
+  return q.q.toLowerCase().includes(t) || q.opts.some(o=>o.toLowerCase().includes(t));
+}
+
+function setFilter(f, el){
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilter();
+}
+
+function applyFilter(){
+  SECTIONS.forEach(s=>{
+    s.questions.forEach(q=>{
+      const card = document.getElementById(`qcard-${s.id}-${q.n}`);
+      if(card){
+        const vis = filterQ(q) && matchSearch(q);
+        card.classList.toggle('hidden-by-filter', !vis);
+      }
+    });
+  });
+}
+
+function onSearch(val){
+  searchTerm = val.trim();
+  applyFilter();
+}
+
+function updateProgress(){
+  const total = getTotalQ();
+  const sectionsViewed = SECTIONS.filter(s=>answersShown[s.id]).length;
+  const pct = total > 0 ? Math.round((sectionsViewed/SECTIONS.length)*100) : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  document.getElementById('answeredCount').textContent = sectionsViewed + ' sections revealed';
+}
+
+function resetProgress(){
+  if(!confirm('Reset all progress?')) return;
+  localStorage.removeItem('pharma_study_v1');
+  viewedQs = new Set();
+  answersShown = {};
+  render();
+}
+
+/* ──────────────────────────────────────────────────
+   MOBILE SIDEBAR
+────────────────────────────────────────────────── */
+function toggleSidebar(){
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('backdrop');
+  sb.classList.toggle('open');
+  bd.classList.toggle('shown');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('shown');
+}
+
+/* ──────────────────────────────────────────────────
+   INIT
+────────────────────────────────────────────────── */
+loadState();
+render();
+
+// restore shown state after render
+SECTIONS.forEach(s=>{
+  if(answersShown[s.id]){
+    // silently restore visual state
+    s.questions.forEach(q=>{
+      const letters=['A','B','C','D','E','F'];
+      const reveal = document.getElementById(`reveal-${s.id}-q${q.n}`);
+      if(reveal) reveal.classList.add('shown');
+      q.opts.forEach((_,i)=>{
+        const letter=letters[i];
+        const optEl=document.getElementById(`opt-${s.id}-q${q.n}-${letter}`);
+        if(optEl && letter===q.ans) optEl.classList.add('correct');
+      });
+    });
+    const btn=document.getElementById(`toggle-btn-${s.id}`);
+    if(btn){
+      btn.classList.add('showing');
+      btn.innerHTML=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg> Hide Answers`;
+    }
+  }
+});
+updateProgress();
+</script>
+</body>
+</html>
